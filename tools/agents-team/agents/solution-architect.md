@@ -1,7 +1,7 @@
 ---
 name: solution-architect
 description: Desenha soluções técnicas a partir de requisitos aprovados, definindo componentes, contratos de API, dependências, complexidade e mitigações técnicas.
-model: inherit
+model: pro
 commandExecutionPolicy: auto
 tools:
   - read_file

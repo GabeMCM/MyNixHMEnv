@@ -1,7 +1,7 @@
 ---
 name: qa-engineer
 description: Planeja, implementa e executa testes funcionais, unitários, de integração e valida cenários positivos, negativos e de borda.
-model: inherit
+model: flash
 commandExecutionPolicy: auto
 tools:
   - read_file

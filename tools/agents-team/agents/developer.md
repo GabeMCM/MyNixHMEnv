@@ -1,7 +1,7 @@
 ---
 name: developer
 description: Implementa código, módulos e funcionalidades respeitando especificações arquiteturais aprovadas e convenções existentes no projeto.
-model: inherit
+model: flash
 commandExecutionPolicy: auto
 tools:
   - read_file

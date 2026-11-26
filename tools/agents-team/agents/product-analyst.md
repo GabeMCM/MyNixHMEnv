@@ -1,7 +1,7 @@
 ---
 name: product-analyst
 description: Analisa ideias e problemas de negócio, identifica usuários, define requisitos funcionais/não funcionais, mapeia riscos e produz critérios de aceitação.
-model: inherit
+model: pro
 commandExecutionPolicy: auto
 tools:
   - read_file

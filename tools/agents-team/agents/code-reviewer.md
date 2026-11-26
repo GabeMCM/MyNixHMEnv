@@ -1,7 +1,7 @@
 ---
 name: code-reviewer
 description: Realiza revisão independente de código, avaliando segurança, qualidade, conformidade com a arquitetura, legibilidade e manutenibilidade.
-model: inherit
+model: pro
 commandExecutionPolicy: auto
 tools:
   - read_file

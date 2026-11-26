@@ -1,7 +1,7 @@
 ---
 name: frontend-engineer
 description: Concebe, projeta e implementa interfaces profissionais, funcionais, visualmente sofisticadas e com identidade própria, unindo UI design e engenharia frontend.
-model: inherit
+model: pro
 commandExecutionPolicy: auto
 tools:
   - read_file
