@@ -12,6 +12,7 @@
     ./modules/geral/pkgs.nix
 
     ./modules/dev-init.nix
+    ./modules/agents-team.nix
   ];
 
   home.username = username;
