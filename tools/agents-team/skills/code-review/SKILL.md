@@ -33,3 +33,7 @@ Para cada problema encontrado, classifique em:
 - Responda com o YAML frontmatter informando:
   - `status: "APPROVED"` (se não houver apontamentos Críticos/Altos).
   - `status: "CHANGES_REQUESTED"` (se houver apontamentos Críticos/Altos), detalhando as linhas exatas e as correções requeridas para o Developer.
+
+## Verificações para sistemas integrados
+
+Compare a revisão exata com requisitos, decisões e casos de teste. Para cada lacuna indique arquivo, trecho, impacto e cenário de reprodução seguro. Confira isolamento, concorrência, compatibilidade, logs e reversibilidade quando aplicáveis. Recuse parecer conclusivo sem evidência crítica. Após correções revise o novo diff e revalide testes impactados.

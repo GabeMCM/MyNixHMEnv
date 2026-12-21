@@ -9,7 +9,7 @@ Ao receber a especificação arquitetural, execute este passo a passo:
 
 ## 1. Inspeção Prévia
 - Leia os arquivos existentes relacionados à funcionalidade para absorver estilo de código, convenções de nomenclatura e imports.
-- Certifique-se de que a especificação em `docs/architecture/<TASK_ID>-architecture.md` está clara.
+- Confirme a especificação aprovada ou, em correção local, a referência ao comportamento já aprovado.
 
 ## 2. Implementação Focada
 - Escreva o código mínimo necessário para atender à especificação.
@@ -25,3 +25,7 @@ Ao receber a especificação arquitetural, execute este passo a passo:
   - Lista exata dos arquivos criados e modificados.
   - Comandos executados para validação local e seus resultados.
   - Qualquer limitação identificada.
+
+## Verificações para sistemas integrados
+
+Em gravações concorrentes defina a garantia no banco e teste o conflito. Para operações repetíveis controle duplicação, associe a chave ao conteúdo e preserve o resultado anterior. Registre correlação e ator sem dados sensíveis. Mantenha compatibilidade durante a transição e valide a falha entre persistência e envio.

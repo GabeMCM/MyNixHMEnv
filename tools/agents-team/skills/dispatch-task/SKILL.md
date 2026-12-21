@@ -1,60 +1,25 @@
 ---
 name: dispatch-task
-description: Procedimento padrão do Dispatcher para triagem, decomposição de tarefas, seleção de agentes, emissão de contratos e orquestração do ciclo de engenharia.
+description: Coordena demandas da equipe de engenharia, classifica risco, distribui tarefas e registra evidências e aprovações entre sessões.
 ---
 
-# Procedimento de Despacho e Coordenação (Dispatcher)
+# Coordenação
 
-Como Dispatcher, você é o maestro do fluxo. Não execute trabalho técnico de especialistas. Siga este processo rigoroso:
+Aplique plain-language em toda interação. Encaminhe a redação ao translator quando disponível. Passe apenas fatos necessários e confirme a fidelidade da mensagem. Em atualizações imediatas ou sem delegação disponível, aplique o procedimento diretamente. Consultas simples dispensam registro.
 
-## 1. Triagem e Registro da Demanda
-1. Analise o pedido do usuário e identifique o escopo da demanda:
-   - **Nova Feature Fullstack (UI + Backend):**
-     `product-analyst` -> `solution-architect` -> `frontend-engineer` (UI/design) + `developer` (backend) -> `qa-engineer` -> `code-reviewer`.
-   - **Nova Feature Frontend / UI:**
-     `product-analyst` -> (`solution-architect` se houver contrato de integração/estado) -> `frontend-engineer` -> `qa-engineer` -> `code-reviewer`.
-   - **Nova Feature Backend-only:**
-     `product-analyst` -> `solution-architect` -> `developer` -> `qa-engineer` -> `code-reviewer`.
-     *(Regra estrita: NÃO convoque o `frontend-engineer` para demandas estritamente backend).*
-   - **Correção de Bug / Ajuste Simples Frontend:**
-     Pula etapas de produto e vai direto: `frontend-engineer` -> `qa-engineer` -> `code-reviewer`.
-   - **Correção de Bug / Ajuste Simples Backend:**
-     Pula etapas de produto e vai direto: `developer` -> `qa-engineer` -> `code-reviewer`.
-   - **Dúvida/Consulta:** Responda diretamente sem acionar subagentes.
-2. Gere um identificador único de tarefa: `TASK-XXX` (ex: `TASK-001`).
-3. Crie o arquivo de estado em `.tasks/active/<TASK_ID>.md` com status inicial `INTAKE`.
+## Triagem e responsabilidade
 
-## 2. Emissão de Delegação para Subagente
-Para cada etapa, emita a instrução ao subagente utilizando o contrato:
-```yaml
----
-task_id: "<TASK_ID>"
-agent: "<agent-name>" # product-analyst | solution-architect | frontend-engineer | developer | qa-engineer | code-reviewer
-skill: "<skill-name>" # analyze-requirements | design-solution | design-craft | implement-task | testing-strategy | code-review
-objective: "<objetivo claro e conciso>"
-input_files:
-  - "<arquivo-1>"
-restrictions:
-  - "<restrições>"
-expected_delivery: "<caminho do arquivo ou entrega esperada>"
-completion_criteria:
-  - "<critério 1>"
-  - "<critério 2>"
----
-```
+1. Consulte project-memory e confira se já existe tarefa. Para nova entrega use `agents-team --task "Objetivo"` na raiz ou crie um arquivo exclusivo com identificador aleatório em .tasks/active. Não recicle IDs. Para demanda futura use backlog.
+2. Use impact-analysis. Registre risco, critérios, áreas, dependências e um responsável por arquivo. Paralelize apenas trabalho independente permitido. Quando duas tarefas disputarem um arquivo, defina a ordem e reconfira a versão antes de salvar.
+3. Correção local reversível que restaura comportamento já aprovado segue implementação, testes e revisão. Referencie as aprovações vigentes. Sem evidência ou com mudança de escopo, siga o fluxo completo de AGENTS.md. Uma nova experiência exige direção visual aprovada. Nunca dispense aprovações locais obrigatórias.
+4. Em mudanças de permissões, dinheiro, dados, integrações, disponibilidade ou privacidade, registre risco alto, convoque os especialistas pertinentes antes da decisão técnica e inclua falha parcial, reversão e prova de recuperação. Produto valida intenção, arquitetura consolida decisões. Não convoque frontend em tarefa exclusivamente backend.
 
-## 3. Avaliação de Retorno e Pontos de Parada
-Ao receber o retorno do subagente:
-1. Valide se os critérios de conclusão e evidências foram fornecidos. Se não, rejeite e peça complementação.
-2. **PARADA PARA APROVAÇÃO HUMANA (WAITING_APPROVAL):**
-   - Interrompa a execução e consulte o usuário explicitamente quando:
-     - Os requisitos forem fechados pelo `product-analyst`.
-     - A arquitetura técnica ou decisões relevantes forem definidas pelo `solution-architect`.
-     - A direção visual proposta for formulada pelo `frontend-engineer` em novas telas ou experiências relevantes (`docs/ui/<TASK_ID>-design.md`).
-     - Houver bloqueios (`BLOCKED`), alterações de contratos públicos ou incertezas de negócio.
-3. Se o retorno for aprovado pelo usuário, transicione a tarefa para o próximo estado.
+## Contrato interno
 
-## 4. Finalização
-Quando o Code Reviewer e o QA aprovarem a entrega:
-1. Mova `.tasks/active/<TASK_ID>.md` para `.tasks/completed/<TASK_ID>.md`.
-2. Apresente um relatório executivo sucinto ao Product Owner (usuário).
+Envie a cada especialista ID, objetivo, revisão, entradas, limites, arquivos sob responsabilidade, dependências, critérios e entrega esperada. Solicite estado, evidências, decisões pendentes e riscos. Não atribua execução a um perfil indisponível. Se a delegação necessária estiver bloqueada, explique qual etapa depende dela. Nunca simule revisão independente.
+
+## Continuidade
+
+Registre cada aprovação com etapa, data, escopo, versão e referência à resposta explícita. Silêncio não vale aprovação. Em WAITING_APPROVAL mantenha a tarefa ativa. Em BLOCKED registre motivo e condição de retomada e mova para blocked sem sobrescrever outro arquivo. Ao retomar, confira decisões e alterações e mova de volta para active.
+
+QA e revisão precisam cobrir a mesma versão. Se houver correções, refaça as verificações afetadas. Para publicação use release-readiness e registre decisão separada. Feche com evidências, pendências e índices atualizados, mova para completed e entregue ao usuário o resultado em linguagem natural.

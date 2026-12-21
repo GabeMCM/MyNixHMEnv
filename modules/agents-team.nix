@@ -1,32 +1,40 @@
-{ ... }:
+{ pkgs, lib, ... }:
 
-{
-  # 1. Copia toda a suite agents-team para ~/.local/share/agents-team
-  home.file.".local/share/agents-team" = {
-    source = ../tools/agents-team;
+let
+  source = ../tools/agents-team;
+  python = pkgs.python3.withPackages (p: [ p.pyyaml ]);
+  profiles = pkgs.runCommand "agents-team-profiles" {
+    nativeBuildInputs = [ python ];
+  } ''
+    python3 ${source}/test_team.py
+    mkdir -p "$out"
+    HOME="$out" bash ${source}/install.sh --global
+  '';
+  directories = [
+    ".gemini/config/agents"
+    ".gemini/config/skills"
+    ".gemini/agents"
+    ".codex/agents"
+    ".agents/skills"
+    ".claude/agents"
+    ".claude/skills"
+  ];
+in {
+  home.file = lib.genAttrs directories (dir: {
+    source = "${profiles}/${dir}";
     recursive = true;
-  };
-
-  # 2. Vincula os agentes em ~/.gemini/config/agents (disponível para o Antigravity CLI)
-  home.file.".gemini/config/agents" = {
-    source = ../tools/agents-team/agents;
-    recursive = true;
-  };
-
-  # 3. Vincula as skills em ~/.gemini/config/skills (disponível para o Antigravity CLI)
-  home.file.".gemini/config/skills" = {
-    source = ../tools/agents-team/skills;
-    recursive = true;
-  };
-
-  # 4. Cria o comando CLI 'agents-team' no PATH (~/.local/bin)
-  # Permite rodar 'agents-team --project .' em qualquer diretório
-  home.file.".local/bin/agents-team" = {
-    executable = true;
-
-    text = ''
-      #!/usr/bin/env bash
-      exec bash "$HOME/.local/share/agents-team/install.sh" "$@"
-    '';
+  }) // {
+    ".local/share/agents-team" = {
+      inherit source;
+      recursive = true;
+    };
+    ".local/bin/agents-team" = {
+      executable = true;
+      text = ''
+        #!${pkgs.bash}/bin/bash
+        export PATH="${python}/bin:$PATH"
+        exec ${pkgs.bash}/bin/bash "$HOME/.local/share/agents-team/install.sh" "$@"
+      '';
+    };
   };
 }

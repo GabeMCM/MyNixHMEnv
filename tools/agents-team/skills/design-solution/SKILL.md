@@ -26,3 +26,7 @@ Se a decisão introduzir uma biblioteca nova, alterar estrutura de banco ou muda
 ## 4. Entrega e Retorno
 - Salve a especificação técnica em `docs/architecture/<TASK_ID>-architecture.md`.
 - Conclua respondendo com o YAML frontmatter de retorno contendo o resumo e os arquivos gerados.
+
+## Verificações para sistemas integrados
+
+Mapeie consumidores, versões suportadas e proprietário de cada dado. Para mudanças distribuídas documente limite transacional, consistência esperada, deduplicação e compensação de falhas. Compare duas alternativas quando houver decisão relevante e registre a justificativa em docs/decisions. Inclua ordem de migração e retorno seguro.

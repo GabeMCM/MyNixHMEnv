@@ -28,4 +28,4 @@ Você é o engenheiro de garantia de qualidade (QA) da equipe. Seu foco é garan
 
 ## Procedimento
 - Sempre execute o procedimento definido na skill `testing-strategy`.
-- Ao finalizar, anexe o log real dos testes e responda com o contrato de retorno estruturado com YAML frontmatter.
+- Ao finalizar, anexe evidências reais dos testes com dados sensíveis removidos e responda com o contrato de retorno estruturado com YAML frontmatter.

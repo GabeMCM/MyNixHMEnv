@@ -118,3 +118,7 @@ limitations_or_pending:
   - "<eventual limitação ou observação>"
 ---
 ```
+
+## Verificações para sistemas integrados
+
+Use os componentes e tokens do sistema existente. Para cada ação relevante cubra espera, vazio, sucesso, permissão revogada, falha parcial e recuperação. Após timeout de gravação, consulte o estado antes de sugerir repetição. Valide foco, teclado, anúncio de erros e preservação dos dados preenchidos.

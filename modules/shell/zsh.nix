@@ -35,7 +35,7 @@
       buildnix = "nix build .#homeConfigurations.main.activationPackage";
       activenix = "./result/activate && exec zsh";
       buildactivenix = "nix build .#homeConfigurations.main.activationPackage && ./result/activate && exec zsh";
-      hm = "home-manager switch --flake ~/.config/home-manager#main && exec zsh";
+      hm = "home-manager switch --flake ~/.config/home-manager#main && hm_push && exec zsh";
       hmbackup = "home-manager switch -b backup --flake ~/.config/home-manager#main && exec zsh";
       hmup = "nix flake update --flake ~/.config/home-manager && home-manager switch --flake ~/.config/home-manager#main && exec zsh";
       hmgc = "nix-collect-garbage -d";
@@ -50,6 +50,26 @@
     initContent = ''
       setopt HIST_REDUCE_BLANKS
       setopt AUTO_CD
+
+      hm_push() {
+        local repo="$HOME/.config/home-manager"
+        if [[ "$(git -C "$repo" rev-parse --show-toplevel)" != "$(cd -P -- "$repo" && pwd -P)" ]]; then
+          echo "Não encontrei o repositório do Home Manager." >&2
+          return 1
+        fi
+        if [[ "$(git -C "$repo" branch --show-current)" != main ]]; then
+          echo "Envio cancelado. O Home Manager está fora da branch main." >&2
+          return 1
+        fi
+
+        if ! git -C "$repo" diff --quiet HEAD --; then
+          git -C "$repo" commit -am "chore(home-manager): atualizar configuração em $(date '+%Y-%m-%d %H:%M:%S')" || return 1
+        fi
+        git -C "$repo" push origin main || {
+          echo "Falha no envio. Os commits continuam salvos localmente. Tente novamente com hm_push." >&2
+          return 1
+        }
+      }
 
       gsave() {
         if [ -z "$1" ]; then

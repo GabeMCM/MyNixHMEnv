@@ -29,3 +29,7 @@ Então [resultado esperado mensurável]
 - Salve o artefato em `docs/product/<TASK_ID>-requirements.md`.
 - Conclua respondendo com o YAML frontmatter de retorno:
   - Liste no campo `pending_decisions` qualquer dúvida que necessite do aval do Product Owner.
+
+## Verificações para sistemas integrados
+
+Para cada regra atribua um identificador e ligue ator, empresa, recurso, estado, ação, resultado e recusa. Inclua exceções e caminho de recuperação. Identifique conflitos de interesse, prazos e quem assume pendências. Encaminhe fluxos interdepartamentais a business-process-analyst e termos ambíguos a domain-modeler.

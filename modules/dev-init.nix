@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   home.file.".local/share/dev-init" = {
@@ -10,8 +10,9 @@
     executable = true;
 
     text = ''
-      #!/usr/bin/env bash
-      exec bash "$HOME/.local/share/dev-init/dev-init.sh" "$@"
+      #!${pkgs.bash}/bin/bash
+      export PATH="$HOME/.local/bin:$PATH"
+      exec ${pkgs.bash}/bin/bash "$HOME/.local/share/dev-init/dev-init.sh" "$@"
     '';
   };
 }
